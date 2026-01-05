@@ -18,8 +18,8 @@ class RunConfig(BaseModel):
 
 
 class ProjectName(BaseModel):
-    title: str = "io"
-    path: str = "/io"
+    title: str = "skeleton"
+    path: str = "/skeleton"
 
 
 class DbSettings(BaseModel):
@@ -197,14 +197,14 @@ class WorkerSettings(BaseModel):
     def __init__(self, **data: str) -> None:
         # === Taskiq Redis ===
         default_taskiq_pass = "l0calpass!19203_"
-        taskiq_secret_path = os.getenv("REDIS_SECRET_PATH", "redis_io_password")
+        taskiq_secret_path = os.getenv("REDIS_SECRET_PATH", "redis_skeleton_password")
         taskiq_path = Path(f"/run/secrets/{taskiq_secret_path}")
         if taskiq_path.exists():
             taskiq_password = taskiq_path.read_text().strip()
         else:
             taskiq_password = os.getenv("REDIS_PASSWORD", default_taskiq_pass)
 
-        redis_url = f"redis://:{taskiq_password}@redis_io:6379/0"
+        redis_url = f"redis://:{taskiq_password}@redis_skeleton:6379/0"
         data.setdefault("celery_broker_url", redis_url)
         data.setdefault("celery_result_backend", redis_url)
 
@@ -224,7 +224,7 @@ class WorkerSettings(BaseModel):
 
 class KafkaSettings(BaseModel):
     worker: str = "kafka:9092"
-    client_id: str = "backend_io"
+    client_id: str = "backend_skeleton"
 
 
 class ElasticSettings(BaseModel):
