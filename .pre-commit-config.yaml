@@ -1,0 +1,25 @@
+repos:
+  # Black
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+
+  # Flake8
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+
+  # Ruff (линтер и форматтер, может заменить flake8+isort+mypy checks)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        args: [--fix]
+
+  # Pyright (type checking)
+  - repo: https://github.com/RobertCraigie/pyright-python
+    rev: v1.1.386
+    hooks:
+      - id: pyright
